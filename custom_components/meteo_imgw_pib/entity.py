@@ -1,6 +1,5 @@
 """Define the IMGW-PIB entity."""
 
-from homeassistant.const import ATTR_CONFIGURATION_URL
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -30,7 +29,7 @@ class MeteoImgwPibEntity(CoordinatorEntity[MeteoImgwPibDataUpdateCoordinator]):
         latitude = coordinator.data.latitude
         longitude = coordinator.data.longitude
         if latitude is not None and longitude is not None:
-            device_info[ATTR_CONFIGURATION_URL] = CONFIGURATION_URL.format(
+            device_info.configuration_url = CONFIGURATION_URL.format(
                 latitude=latitude,
                 longitude=longitude,
             )
