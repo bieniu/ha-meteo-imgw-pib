@@ -1104,7 +1104,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "imgw-pib", specifier = "==2.5.3" }]
+requires-dist = [{ name = "imgw-pib", specifier = "==3.0.0" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1364,17 +1364,16 @@ wheels = [
 
 [[package]]
 name = "imgw-pib"
-version = "2.5.3"
+version = "3.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
-    { name = "orjson" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ba/76/2eb2401516f01bef41f16f57a2b0c6afd63fd95a67e81c137e1801e8b97d/imgw_pib-2.5.3.tar.gz", hash = "sha256:ddb56690b552e0af015190bf02a54860d3b252edacc6bcb2418cbea076c74645", size = 32785, upload-time = "2026-09-26T13:46:30.696Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/13/067c42a48cacf79ecbc7a850e98c275b40fcb4874b0a02670babab009652/imgw_pib-3.0.0.tar.gz", hash = "sha256:1db35ef96205d663f1056b9ff924785d2aecd2422682d3472e816f9ff969b5ce", size = 32659, upload-time = "2026-12-11T15:07:03.39Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/16/31/b8b0b56efc92b6d1fbeda88c091b27775517c506df5b1336d8b5015b7f7c/imgw_pib-2.5.3-py3-none-any.whl", hash = "sha256:b0718df74ab07386681eabed620d5f3534ef7f78ef3f85a2691c2fd8335de65b", size = 28042, upload-time = "2026-09-26T13:46:29.573Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/0c/395fb887bb5d9d0d4968693a74c54e9938fcd59797582595b0574ec2964a/imgw_pib-3.0.0-py3-none-any.whl", hash = "sha256:45f522f51f5057e78fcf0096e6f418a68425e086b741b9975f4eb8861c4d0b98", size = 28043, upload-time = "2026-12-11T15:07:02.083Z" },
 ]
 
 [[package]]
