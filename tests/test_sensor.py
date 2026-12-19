@@ -51,7 +51,7 @@ async def test_sensor_no_data(
         "sensor.warszawa_weather_alert",
         "sensor.warszawa_temperature",
         "sensor.warszawa_humidity",
-        "sensor.warszawa_pressure",
+        "sensor.warszawa_atmospheric_pressure",
         "sensor.warszawa_wind_speed",
         "sensor.warszawa_wind_direction",
         "sensor.warszawa_precipitation_intensity",
