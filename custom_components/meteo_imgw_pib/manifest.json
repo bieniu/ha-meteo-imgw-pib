@@ -1,6 +1,10 @@
 {
     "domain": "meteo_imgw_pib",
     "name": "Meteo IMGW-PIB",
+    "categories": [
+        "weather_alerts.forecasts",
+        "weather_alerts.public_warnings"
+    ],
     "codeowners": [
         "@bieniu"
     ],
