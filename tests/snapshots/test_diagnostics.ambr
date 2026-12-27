@@ -69,8 +69,8 @@
         'unit': None,
         'value': 88,
       }),
-      'latitude': None,
-      'longitude': None,
+      'latitude': '**REDACTED**',
+      'longitude': '**REDACTED**',
       'measurement_date': None,
       'precipitation': dict({
         'name': 'precipitation',

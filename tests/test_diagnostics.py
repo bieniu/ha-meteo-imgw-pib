@@ -1,5 +1,6 @@
 """Tests for the diagnostics data provided by the Meteo IMGW PIB integration."""
 
+import dataclasses
 from unittest.mock import AsyncMock
 
 from homeassistant.core import HomeAssistant
@@ -11,6 +12,7 @@ from pytest_homeassistant.typing import ClientSessionGenerator
 from syrupy.assertion import SnapshotAssertion
 
 from . import init_integration
+from .conftest import WEATHER_DATA
 
 
 async def test_diagnostics(
@@ -21,6 +23,9 @@ async def test_diagnostics(
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test diagnostics."""
+    mock_imgw_pib_client.get_weather_data.return_value = dataclasses.replace(
+        WEATHER_DATA, latitude=52.1, longitude=21.0
+    )
     await init_integration(hass, mock_config_entry)
 
     diagnostics = await get_diagnostics_for_config_entry(
