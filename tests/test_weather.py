@@ -45,12 +45,14 @@ async def test_weather_not_created_without_proxy(
     mock_imgw_pib_client: AsyncMock,
 ) -> None:
     """Test that no weather entity is created when proxy is not used."""
-    mock_imgw_pib_client.get_weather_data = AsyncMock(proxy_used=False)
+    mock_imgw_pib_client.get_weather_data.return_value = dataclasses.replace(
+        WEATHER_DATA, proxy_used=False
+    )
 
-    await init_integration(hass, mock_config_entry)
+    with patch("custom_components.meteo_imgw_pib.PLATFORMS", [Platform.WEATHER]):
+        await init_integration(hass, mock_config_entry)
 
-    state = hass.states.get(ENTITY_ID)
-    assert state is not None
+    assert hass.states.get(ENTITY_ID) is None
 
 
 async def test_weather_unavailable_after_proxy_change(
@@ -136,3 +138,32 @@ async def test_forecast_without_icon(
     )
 
     assert response == snapshot
+
+
+@pytest.mark.parametrize("forecast_type", ["twice_daily", "hourly"])
+async def test_forecast_unavailable(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_imgw_pib_client: AsyncMock,
+    forecast_type: str,
+) -> None:
+    """Test empty forecast is returned when the data has no forecast."""
+    mock_imgw_pib_client.get_weather_data.return_value = dataclasses.replace(
+        WEATHER_DATA, **{f"forecast_{forecast_type}": None}
+    )
+
+    with patch("custom_components.meteo_imgw_pib.PLATFORMS", [Platform.WEATHER]):
+        await init_integration(hass, mock_config_entry)
+
+    response = await hass.services.async_call(
+        WEATHER_DOMAIN,
+        SERVICE_GET_FORECASTS,
+        {
+            "entity_id": ENTITY_ID,
+            "type": forecast_type,
+        },
+        blocking=True,
+        return_response=True,
+    )
+
+    assert response == {ENTITY_ID: {"forecast": []}}
