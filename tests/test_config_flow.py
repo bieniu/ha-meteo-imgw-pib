@@ -2,6 +2,8 @@
 
 from unittest.mock import AsyncMock
 
+import pytest
+from aiohttp import ClientError
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -32,6 +34,7 @@ async def test_create_entry(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Warszawa"
     assert result["data"][CONF_STATION_ID] == "12200"
+    assert result["result"].unique_id == "12200"
 
 
 async def test_duplicate_error(
@@ -52,22 +55,61 @@ async def test_duplicate_error(
     assert result["reason"] == "already_configured"
 
 
-async def test_failed_config_flow(
-    hass: HomeAssistant, mock_imgw_pib_client: AsyncMock
+@pytest.mark.parametrize(
+    ("exc", "error"),
+    [
+        (ApiError("exception"), "cannot_connect"),
+        (ClientError, "cannot_connect"),
+        (TimeoutError, "cannot_connect"),
+        (Exception, "unknown"),
+    ],
+)
+async def test_form_errors(
+    hass: HomeAssistant,
+    mock_setup_entry: AsyncMock,
+    mock_imgw_pib_client: AsyncMock,
+    exc: Exception,
+    error: str,
 ) -> None:
-    """Test a failed config flow due to credential validation failure."""
-    mock_imgw_pib_client.get_weather_data.side_effect = ApiError("exception")
+    """Test that errors are shown and the flow recovers once the cause is fixed."""
+    mock_imgw_pib_client.get_weather_data.side_effect = exc
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
 
-    assert result["type"] == FlowResultType.FORM
-    assert result["step_id"] == "user"
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == config_entries.SOURCE_USER
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], user_input=USER_INPUT
     )
 
-    assert result["type"] == FlowResultType.FORM
-    assert result["errors"] == {"base": "cannot_connect"}
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": error}
+
+    mock_imgw_pib_client.get_weather_data.side_effect = None
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input=USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Warszawa"
+    assert result["data"][CONF_STATION_ID] == "12200"
+    assert result["result"].unique_id == "12200"
+
+
+@pytest.mark.parametrize("exc", [ApiError("exception"), ClientError, TimeoutError])
+async def test_station_list_error(
+    hass: HomeAssistant, mock_imgw_pib_client: AsyncMock, exc: Exception
+) -> None:
+    """Test that the flow aborts when the station list cannot be loaded."""
+    mock_imgw_pib_client.update_weather_stations.side_effect = exc
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "cannot_connect"
