@@ -6,7 +6,9 @@ from dataclasses import dataclass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from imgw_pib import ApiError, ImgwPib, WeatherData
+from imgw_pib import ImgwPib
+from imgw_pib.exceptions import ApiError
+from imgw_pib.model import WeatherData
 
 from .const import DOMAIN, PROXY_UPDATE_INTERVAL, UPDATE_INTERVAL
 

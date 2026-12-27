@@ -40,7 +40,6 @@ target-version = "py314"
 lint.select = ["ALL"]
 
 lint.ignore = [
-    "ANN201",   # Missing return type annotation for public function
     "ANN401",   # Dynamically typed expressions (typing.Any) are disallowed
     "COM812",   # Trailing comma missing
     "CPY001",   # Missing copyright notice at top of file
