@@ -9,7 +9,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "homeassistant",
-    "prek==0.6.1",
+    "prek==0.6.2",
     "pytest-cov==7.1.0",
     "pytest-error-for-skips==2.0.2",
     "pytest-homeassistant==2026.12.3",
